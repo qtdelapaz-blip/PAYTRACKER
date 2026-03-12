@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payroll Tracker</title>
+
+<!-- LINK TO CSS -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<h1>💼 Payroll Tracker</h1>
+
+<!-- NAVIGATION -->
+<div class="nav">
+    <button onclick="showSection('inputSection')">Input</button>
+    <button onclick="showSection('summarySection')">Summary</button>
+    <button onclick="showSection('payslipSection')">Payslip</button>
+</div>
+
+<!-- INPUT SECTION -->
+<div id="inputSection" class="section">
+    <h2>Add Work Entry</h2>
+
+    <label>Date</label>
+    <input type="date" id="date" max="">
+
+    <label>Time In</label>
+    <input type="time" id="timeIn" value="08:00">
+
+    <label>Time Out</label>
+    <input type="time" id="timeOut" value="17:00">
+
+    <label>Holiday</label>
+    <select id="holidayType">
+        <option value="none">None</option>
+        <option value="30">Special Holiday (30%)</option>
+        <option value="double">Regular Holiday (Double)</option>
+    </select>
+
+    <button class="primary" onclick="addEntry()">Add Entry</button>
+    <button class="danger" onclick="openResetModal()">Reset All Data</button>
+</div>
+
+<!-- SUMMARY SECTION -->
+<div id="summarySection" class="section">
+    <h2>Work Summary</h2>
+
+    <div class="summary">
+        <div>Total Hours: <span id="sumHours">0</span></div>
+        <div>Overtime: <span id="sumOvertime">0</span></div>
+        <div>Total Pay: <span id="sumPay">₱0.00</span></div>
+    </div>
+
+    <label>Filter From:</label>
+    <input type="date" id="summaryFilterStart">
+    <label>Filter To:</label>
+    <input type="date" id="summaryFilterEnd">
+    <button onclick="renderTable()">Apply Filter</button>
+
+    <table id="workLogTable">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>In</th>
+                <th>Out</th>
+                <th>Hours</th>
+                <th>OT</th>
+                <th>Holiday</th>
+                <th>Pay</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- PAYSLIP SECTION -->
+<div id="payslipSection" class="section">
+    <h2>Payslip</h2>
+
+    <label>Cutoff Start</label>
+    <input type="date" id="cutoffStart">
+    <label>Cutoff End</label>
+    <input type="date" id="cutoffEnd">
+
+    <button class="primary" onclick="generatePayslip()">View Payslip</button>
+
+    <div id="payslipResult"></div>
+</div>
+
+<!-- RESET MODAL -->
+<div id="resetModal" class="modal">
+    <div class="modal-box">
+        <h3>Reset All Data</h3>
+        <p>Enter PIN to confirm</p>
+        <input type="password" inputmode="numeric" maxlength="4" id="resetInput" placeholder="Enter PIN">
+        <div class="modal-buttons">
+            <button class="danger" onclick="confirmReset()">Delete</button>
+            <button onclick="closeResetModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- LINK TO JS -->
+<script src="script.js"></script>
+</body>
+</html>
